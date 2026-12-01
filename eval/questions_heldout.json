@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Reusable Proof of Work?",
+    "source": "BCT unit1.pdf",
+    "page": 9,
+    "evidence": "In the year 2004, Cryptographic activist Hal Finney introduced a system for digital cash known as Reusable Proof of Work."
+  },
+  {
+    "question": "Avalanche effect?",
+    "source": "BCT Unit2.pdf",
+    "page": [4, 8],
+    "evidence": "A small change in the input causes a completely different hash value."
+  },
+  {
+    "question": "Flow node types?",
+    "source": "BCT Unit5.pdf",
+    "page": 27,
+    "evidence": "Flow, on the other hand, splits the work of processing transactions into four separate nodes that each have their own role and responsibility."
+  },
+  {
+    "question": "Why is it practically impossible to work backward from a scrambled digest to recover the secret input message?",
+    "source": "BCT Unit2.pdf",
+    "page": [5, 12],
+    "evidence": "Given a hash value, it is computationally infeasible to determine the original input. This property protects sensitive information."
+  },
+  {
+    "question": "Permissioned DLT?",
+    "source": "BCT Unit2.pdf",
+    "page": 38,
+    "evidence": "Permissioned DLT: Nodes have to take permission from a central authority to access or to make any changes in the network."
+  },
+  {
+    "question": "Cosmos Hub?",
+    "source": "BCT Unit5.pdf",
+    "page": 35,
+    "evidence": "Cosmos works independently and creates independent blockchain systems known as \"zones\". These zones are interconnected to a central hub, also known as the Cosmos Hub."
+  },
+  {
+    "question": "OpenChain consensus?",
+    "source": "BCT Unit5.pdf",
+    "page": 40,
+    "evidence": "It uses Partionned Consensus; Every Openchain instance can have one authority to validate transactions."
+  },
+  {
+    "question": "Blockchain 2.0?",
+    "source": "BCT unit1.pdf",
+    "page": 11,
+    "evidence": "The year 2014 is marked as the turning point for blockchain technology. Blockchain technology is separated from the currency and Blockchain 2.0 is born."
+  },
+  {
+    "question": "What happens if an execution node on Flow processes invalid transaction data?",
+    "source": "BCT Unit5.pdf",
+    "page": 29,
+    "evidence": "Dishonest execution nodes can be punished by just a single honest verification node, if the latter finds that the former processes any invalid transaction data."
+  },
+  {
+    "question": "What are the two conditions an algorithm must satisfy to achieve distributed consensus?",
+    "source": "BCT unit1.pdf",
+    "page": 38,
+    "evidence": "Agreement: All non-faulty nodes decide on the same output value. Termination: Every non-faulty node must eventually reach a decision within a finite amount of time."
+  },
+  {
+    "question": "Which algorithm did NIST choose in October 2012 as the new SHA-3 standard?",
+    "source": "BCT Unit2.pdf",
+    "page": 11,
+    "evidence": "In October 2012, the NIST chose the Keccak algorithm as the new SHA-3 standard."
+  }
+]

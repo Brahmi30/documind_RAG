@@ -1,0 +1,535 @@
+[
+  {
+    "question": "Who introduced blockchain technology in 1991, and what computational problem were they trying to solve?",
+    "answerable": true,
+    "answer": "Stuart Haber and W. Scott Stornetta introduced blockchain technology in 1991, aiming to provide a computationally practical solution for time‑stamping digital documents so they could not be tampered with or misdated【1】.",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 14
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 7
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 8
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 11
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 7
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What are the three steps used to define a consensus algorithm in distributed consensus?",
+    "answerable": true,
+    "answer": "The three steps are: **Elect**, **Vote**, and **Decide**【1】.",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 33
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 34
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 38
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 39
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 39
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "In Bitcoin's halving process, how often does the block reward halve, and what were the block rewards in 2012, 2016, and 2020?",
+    "answerable": true,
+    "answer": "The block reward halves every 2016 blocks, which is roughly every four years.  \nThe rewards were: 25 BTC in 2012, 12.5 BTC in 2016, and 6.25 BTC in 2020. [1]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 49
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 49
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What are the initial buffer values (a through g) listed for SHA-256 on the initialization slide?",
+    "answerable": true,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 15
+    },
+    "cited_expected_page": false
+  },
+  {
+    "question": "What are the DLT data-structure types covered in Unit 2 besides Blockchain and Radix/Tempo?",
+    "answerable": true,
+    "answer": "The other DLT data‑structure types discussed in Unit 2 are:\n\n- Directed Acyclic Graphs (DAG) [1]  \n- Hashgraph [3]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 39
+      },
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 40
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 39
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What is the role of the P-Chain (Platform Chain) in Avalanche?",
+    "answerable": true,
+    "answer": "The P‑Chain (Platform Chain) is used for staking and validating AVAX; stakers or validators receive AVAX rewards on this chain. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 32
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 32
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Which programming languages are supported by Solana's eBPF-based execution environment?",
+    "answerable": true,
+    "answer": "Solana’s eBPF‑based execution environment supports the Rust, C, and C++ programming languages. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 25
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 25
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Which notable flash loan attack occurred in May 2021, and what approximate loss does the slide state?",
+    "answerable": true,
+    "answer": "The slide cites the **PancakeBunny** flash‑loan hack that occurred in May 2021, which caused an estimated loss of **about $200 million** in cryptocurrency assets.【1】【2】",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 6
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 6
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "In the healthcare prescription verification example, what information is stored on-chain versus off-chain?",
+    "answerable": true,
+    "answer": "On‑chain: a prescription identifier, the issuer’s signature reference, its status and a timestamp.  \nOff‑chain: the full prescription and the patient’s information, kept in an encrypted, access‑controlled clinical system. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 68
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 68
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What are the six application areas covered in the Unit 5 Blockchain Use Cases presentation?",
+    "answerable": true,
+    "answer": "The presentation covers six application areas: Healthcare, Government, Finance, Supply Chain, Food traceability, and Water Management. [4]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 2
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 60
+    },
+    "cited_expected_page": false
+  },
+  {
+    "question": "Why is duplicating a digital coin risky without a central authority, and how does a distributed ledger prevent someone from spending the same funds twice?",
+    "answerable": true,
+    "answer": "Duplicating a digital coin is risky because, unlike a physical bill, a digital file can be copied and sent to multiple parties. Without a central authority to verify each spend, a user could theoretically send the same coin to two recipients at the same time, creating a double‑spend [1].  \n\nA distributed ledger prevents this by requiring every transaction to be uniquely recorded and verified by the network. Consensus mechanisms such as proof‑of‑work incentivize miners to check the integrity of new transactions before adding them to the blockchain, ensuring that a coin cannot be spent twice [2].",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 28
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 53
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 28
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Why is reaching agreement among untrusting parties over unreliable channels harder in decentralized networks than in systems run by a single authority?",
+    "answerable": true,
+    "answer": "Reaching agreement is harder in decentralized networks because the parties are mutually suspicious and must coordinate over unreliable channels without a trusted central authority to enforce or verify messages. In a single‑authority system the central entity can ensure reliable communication and enforce consensus, whereas in a decentralized system each node must independently verify and agree on the same state, making consensus more difficult. [3] [2]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 13
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 16
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 15
+    },
+    "cited_expected_page": false
+  },
+  {
+    "question": "Instead of relying on permanent node IDs, how does the simplified implicit consensus model let a randomly picked node propose a block without a formal vote?",
+    "answerable": true,
+    "answer": "In the simplified implicit‑consensus model a node is chosen at random for each round. That node can unilaterally propose the next block. Other nodes then decide implicitly: if they consider the block valid they extend the chain from it; if they reject it they keep extending from the previous block. No formal voting or permanent node IDs are required. [1] [4]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 42
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 43
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 42
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "How does Proof of Stake pick who creates the next block compared to Proof of Work, and what happens to block rewards?",
+    "answerable": true,
+    "answer": "Proof of Stake chooses the next block creator deterministically based on the miner’s stake (wealth) rather than by solving a hard math problem. In PoW, miners compete to solve a complex mathematical problem; the first to find the solution gets the right to add the block and receives a new‑coin reward. In PoS, there is no block reward; miners earn only the transaction fees from the block. [3] [2]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 54
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 54
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 54
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What makes a hash pointer more useful than an ordinary memory pointer when building tamper-evident structures like blockchains and Merkle trees?",
+    "answerable": true,
+    "answer": "A hash pointer stores not only the address of the data but also the cryptographic hash of that data, allowing the data to be verified when accessed. This extra hash makes the pointer tamper‑evident, which is why it is used in blockchains and Merkle trees instead of ordinary memory pointers. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 23
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 23
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "If a block contains four transactions (T1–T4), how is the root hash at the top of the Merkle tree calculated from the bottom up?",
+    "answerable": true,
+    "answer": "The root hash is built by hashing the transactions, then hashing the resulting hashes in pairs, and finally hashing the two intermediate hashes together:\n\n1. Compute the hash of each transaction:  \n   \\(H_1 = \\text{Hash}(T_1)\\), \\(H_2 = \\text{Hash}(T_2)\\), \\(H_3 = \\text{Hash}(T_3)\\), \\(H_4 = \\text{Hash}(T_4)\\)【1】.  \n\n2. Form the first‑level non‑leaf nodes by pairing the leaf hashes:  \n   \\(H_{12} = \\text{Hash}(H_1 + H_2)\\), \\(H_{34} = \\text{Hash}(H_3 + H_4)\\)【3】.  \n\n3. Compute the Merkle root by hashing the two intermediate hashes:  \n   \\(H_{1234} = \\text{Hash}(H_{12} + H_{34})\\)【2】.  \n\n\\(H_{1234}\\) is the root hash at the top of the Merkle tree.",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 30
+      },
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 31
+      },
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 32
+      },
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 33
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 31
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Why can't you simply quote a single transactions per second number to measure real-world performance across a large global blockchain?",
+    "answerable": true,
+    "answer": "Because a single tx/sec figure ignores the many factors that actually determine how a global blockchain behaves. The number would be obtained under controlled, limited‑scale tests and would not capture the wide variety of network states, the time spent on consensus and cryptographic verification, or the pauses that occur during re‑configuration. In other words, a tx/sec metric is only a theoretical capacity, not a real‑world performance indicator for a worldwide, peer‑to‑peer network. [1] [3]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 9
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 19
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 9
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "How does Flow scale without sharding or off-chain layer-2 networks?",
+    "answerable": true,
+    "answer": "Flow scales by using a native, multi‑node architecture that splits the work of processing transactions into four distinct roles—collection, consensus, execution, and verification nodes—rather than relying on sharding or off‑chain layer‑2 solutions. This separation allows each type of node to handle its specific task in parallel, keeping transactions fast, low‑cost, and atomic within a single block. [1] [3]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 26
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 27
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 27
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "In a food contamination outbreak, how does a shared batch ledger help contain the problem faster than paper logs?",
+    "answerable": true,
+    "answer": "A shared batch ledger links every signed event—from farm harvest to retail sale—into one continuous record. When a lab reports a contaminated lot, the ledger instantly shows which farms, processors, packers, distributors and retailers handled that batch, allowing targeted alerts and a narrower, faster recall. This contrasts with paper logs, which are disconnected and slow to trace, delaying identification of affected products and locations. [1] [3]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 81
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 84
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 84
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Why isn't a blockchain enough on its own to guarantee accurate industrial water-usage enforcement or land-registry disputes?",
+    "answerable": true,
+    "answer": "A blockchain can only record data that has already been produced and signed; it does not itself measure water or land. Accurate enforcement therefore requires trusted meters, sensors or laboratory tests to supply the evidence, and the blockchain merely stores the signed readings or hashes. Moreover, disputes over usage or land‑registry entries need mechanisms for calibrating and auditing the measurement devices, handling missing or manipulated readings, and a legal appeal or correction process that the ledger alone cannot enforce. In short, the ledger provides a shared, auditable record, but the underlying evidence and dispute‑resolution authority must come from outside the blockchain. [1] [2]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 85
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 87
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 88
+    },
+    "cited_expected_page": false
+  },
+  {
+    "question": "Avalanche chains?",
+    "answerable": true,
+    "answer": "Avalanche has three main chains: the X‑Chain (Exchange Chain) for creating and trading digital assets, the C‑Chain (Contract Chain) for smart contracts, and the P‑Chain (Platform Chain) for staking and validating AVAX.【1】",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 30
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 31
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 32
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 32
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Sybil vs. 51%?",
+    "answerable": true,
+    "answer": "**Sybil attack** – hackers create many false identities to flood the network, block or refuse to relay blocks, and can gain disproportionate influence. No known detection/prevention exists, and at large scale it can evolve into a 51 % attack. [1]  \n\n**51 % attack** – a miner or mining group controls more than half of the network’s hashing power, allowing them to manipulate the ledger and reverse transactions. It relies on computational dominance rather than fake identities. [2]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 76
+      },
+      {
+        "source": "BCT unit1.pdf",
+        "page": 77
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 76
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "DPoS delegates?",
+    "answerable": true,
+    "answer": "DPoS delegates are the validators (or miners) chosen by stakeholders through a voting system. They vote for and help run the network, validating transactions and maintaining its integrity. [1] [2]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 56
+      },
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 58
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 56
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "When not blockchain?",
+    "answerable": true,
+    "answer": "When blockchain is not the right tool, it’s usually because the problem does not require a shared, tamper‑evident ledger or the measurable value of using it is unclear. A successful blockchain project needs governance, data‑quality, privacy, identity, and legal accountability built in from the start; if those conditions are missing or the benefit is not measurable, you should choose another technology instead of blockchain. In short, don’t use blockchain when it’s not a guarantee of truth, when it’s not adding value, or when the required governance and data‑quality controls cannot be established [3].",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 91
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 64
+    },
+    "cited_expected_page": false
+  },
+  {
+    "question": "PoET timer?",
+    "answerable": true,
+    "answer": "PoET uses a timer that each validator waits for a random amount of time; the validator whose timer expires first (i.e., has the lowest timer value) wins the right to create the next block. [2]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 59
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 59
+    },
+    "cited_expected_page": true
+  }
+]

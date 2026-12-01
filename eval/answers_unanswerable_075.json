@@ -1,0 +1,66 @@
+[
+  {
+    "question": "What is the exact official email address of Dr. S.D.V. Prasad listed in these lecture slides?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+  {
+    "question": "What percentage of the total supply of FLOW tokens was allocated to the Flow team during its token genesis?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+  {
+    "question": "Which specific cryptographic hash function does the Merkle tree diagram use to hash 'dog' into 'df23yedfvcghkmfcdert'?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+  {
+    "question": "What is the maximum number of parachains allowed to connect to Polkadot's relay chain at one time according to Unit 5?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+{
+    "question": "Which specific city or river basin is used in the industrial water allocation example in Unit 5?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+  {
+    "question": "What are the exact grading weights for the Unit 1 lab and written exam at GITAM?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  }
+  {
+    "question": "Which company created the Cosmos Hub's Tendermint consensus engine according to Unit 5?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  },
+  {
+    "question": "What was the total global market capitalization of all NFTs in 2023 according to Unit 5?",
+    "answerable": false,
+    "answer": "I don't know based on the provided documents.",
+    "citations": [],
+    "abstained": true,
+    "error": null
+  }
+]

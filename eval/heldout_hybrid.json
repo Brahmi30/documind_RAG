@@ -1,0 +1,214 @@
+[
+  {
+    "question": "Reusable Proof of Work?",
+    "answerable": true,
+    "answer": "Reusable Proof of Work is a system for digital cash introduced by Hal Finney in 2004. It was a game‑changer that helped solve the double‑spending problem by keeping the ownership of tokens registered on a trusted server. [2]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 9
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 9
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Avalanche effect?",
+    "answerable": true,
+    "answer": "The avalanche effect of hashing is the phenomenon where the hash value of the first message block becomes an input to the second hash operation, the output of which alters the result of the third operation, and so on. This cascading effect is what is known as the avalanche effect of hashing. [2]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 8
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": [
+        4,
+        8
+      ]
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Flow node types?",
+    "answerable": true,
+    "answer": "Flow’s architecture is split into four node types:  \n- **Collection nodes** – manage the transaction pool, collect well‑formed transactions, hash and sign them, and propose them to consensus nodes.  \n- **Consensus nodes** – determine the order and presence of transactions.  \n- **Execution nodes** – calculate the results of the transactions.  \n- **Verification nodes** – check those results before the block is sealed.  \n\n[1] [2]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 27
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 28
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 27
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Why is it practically impossible to work backward from a scrambled digest to recover the secret input message?",
+    "answerable": true,
+    "answer": "Because hash functions are designed to be irreversible. A SHA‑256 digest is a fixed‑length, compressed representation of the input, and by design you cannot recover the original message from that digest or obtain the original value by hashing the digest again. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 12
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": [
+        5,
+        12
+      ]
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Permissioned DLT?",
+    "answerable": true,
+    "answer": "Permissioned DLT is a type of distributed ledger where nodes must obtain permission from a central authority to access or make changes in the network, typically involving identity verification. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 38
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 38
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Cosmos Hub?",
+    "answerable": true,
+    "answer": "The Cosmos Hub is the central hub that connects all of Cosmos’s independent blockchain systems, called zones. It monitors the health of each zone and produces reports, while zones do the same for the hub. The hub is maintained mainly by a Proof‑of‑Stake consensus mechanism and uses Cosmos’s native cryptocurrency, ATOM, to determine transaction validators based on pledged holdings. [1] [2]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 35
+      },
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 36
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 35
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "OpenChain consensus?",
+    "answerable": true,
+    "answer": "OpenChain uses a **partitioned consensus** model: each OpenChain instance can appoint a single authority to validate transactions, rather than relying on a single centralized ledger. This allows different organizations to run their own instances that communicate with one another while each instance’s authority handles validation. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 40
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 40
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Blockchain 2.0?",
+    "answerable": true,
+    "answer": "Blockchain 2.0 refers to the phase that began around 2014 when blockchain technology was separated from its original use as a digital currency and started being applied to a broader range of industries and use‑cases beyond just money. This shift marked the birth of “Blockchain 2.0” and prompted financial institutions and other sectors to focus on developing blockchain technologies for various applications. [1]",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 11
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 11
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What happens if an execution node on Flow processes invalid transaction data?",
+    "answerable": true,
+    "answer": "If an execution node processes invalid transaction data, it can be punished by a single honest verification node that detects the invalidity. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit5.pdf",
+        "page": 29
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit5.pdf",
+      "page": 29
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "What are the two conditions an algorithm must satisfy to achieve distributed consensus?",
+    "answerable": true,
+    "answer": "The algorithm must satisfy **Agreement** (all non‑faulty nodes decide on the same value) and **Termination** (every non‑faulty node eventually reaches a decision within a finite amount of time) [1].",
+    "citations": [
+      {
+        "source": "BCT unit1.pdf",
+        "page": 38
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT unit1.pdf",
+      "page": 38
+    },
+    "cited_expected_page": true
+  },
+  {
+    "question": "Which algorithm did NIST choose in October 2012 as the new SHA-3 standard?",
+    "answerable": true,
+    "answer": "The NIST chose the Keccak algorithm as the new SHA‑3 standard in October 2012. [1]",
+    "citations": [
+      {
+        "source": "BCT Unit2.pdf",
+        "page": 11
+      }
+    ],
+    "abstained": false,
+    "error": null,
+    "expected": {
+      "source": "BCT Unit2.pdf",
+      "page": 11
+    },
+    "cited_expected_page": true
+  }
+]
