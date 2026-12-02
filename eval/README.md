@@ -1,3 +1,16 @@
+---
+title: DocuMind RAG
+emoji: 📚
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: 6.33.0
+python_version: '3.12'
+app_file: app.py
+pinned: false
+license: mit
+---
+
 # DocuMind — Full-Stack Multi-Format RAG Application
 
 DocuMind is a general-purpose Retrieval-Augmented Generation (RAG) system built with **FastAPI**, **Streamlit**, **ChromaDB**, **SentenceTransformers**, **BM25**, and **Groq**. It supports uploading and querying `.pdf`, `.docx`, `.txt`, `.md`, and `.csv` documents with hybrid retrieval, document-level filtering, answerability gating, and inline source citations.
@@ -12,7 +25,7 @@ DocuMind is a general-purpose Retrieval-Augmented Generation (RAG) system built 
    - Supports round-robin interleaving (default) or Reciprocal Rank Fusion (`DOCUMIND_FUSION=rrf`), optional short-query rewriting (`src/rewrite.py`), and `source_filter` scoping.
 3. **Grounded Generation & Refusal (`src/ask.py`, `src/llm.py`)**
    - Applies a cosine-distance floor (`MAX_DISTANCE = 0.78`) and relative score drop-off (`MAX_DISTANCE_DELTA = 0.25`) before calling Groq (`openai/gpt-oss-20b`, `temperature = 0.1`).
-   - Returns structured answers with inline citations (`[1]`, `[2]`), snippets, and explicit abstention (`"I don't know based on the provided documents."`) when evidence is insufficient.
+   - Returns structured answers with inline citations (`[1]`, `[2]`), snippets, and explicit abstention when evidence is insufficient.
 4. **REST API & Web UI (`api.py`, `app.py`)**
    - **FastAPI (`api.py`)**: Exposes `/health`, `/upload`, `/documents`, `/documents/{doc_name}`, `/ask`, and Swagger docs at `/docs`.
    - **Streamlit (`app.py`)**: Drag-and-drop multi-file uploader, active document management, document scope filter, chat interface, grounded/refused badges, and expandable citation cards.
@@ -50,17 +63,10 @@ Web UI: `http://localhost:8501`
 ## CLI & Evaluation Usage
 
 ```bash
-# Batch-ingest documents in ./data
 python -m src.ingest
-
-# Ask a question via CLI
 python -m src.ask "What are the Avalanche chain types?"
-
-# Run retrieval & end-to-end evaluations
 python -m eval.run_eval --hybrid
 python -m eval.run_answers --which all
-
-# Run automated tests
 pytest -v
 ```
 
@@ -68,23 +74,14 @@ pytest -v
 
 ```text
 documind/
-├── api.py                 # FastAPI REST backend
-├── app.py                 # Streamlit web frontend
-├── check_key.py           # Groq API key & .env precedence diagnostic
-├── requirements.txt       # Top-level project dependencies
-├── .env.example           # Environment variable template
-├── PROJECT_HISTORY.md     # Detailed architecture, hyperparameters, and eval history
-├── src/                   # Core RAG pipeline modules
-│   ├── config.py
-│   ├── ingest.py
-│   ├── chunking.py
-│   ├── embeddings.py
-│   ├── keyword.py
-│   ├── retrieve.py
-│   ├── rewrite.py
-│   ├── llm.py
-│   └── ask.py
-├── eval/                  # Evaluation scripts, labelled datasets, and JSON reports
-├── tests/                 # Unit and FastAPI integration tests
-└── data/                  # Sample PDF documents
+├── api.py
+├── app.py
+├── check_key.py
+├── requirements.txt
+├── .env.example
+├── PROJECT_HISTORY.md
+├── src/
+├── eval/
+├── tests/
+└── data/
 ```

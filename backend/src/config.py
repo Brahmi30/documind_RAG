@@ -2,8 +2,8 @@
 import os
 
 from dotenv import load_dotenv
-
-load_dotenv()  # must run BEFORE we read any environment variables below
+load_dotenv(override=True)
+# must run BEFORE we read any environment variables below
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DB_PATH = os.getenv("DOCUMIND_DB_PATH", "chroma_db")

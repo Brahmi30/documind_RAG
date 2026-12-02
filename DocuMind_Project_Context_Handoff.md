@@ -6,9 +6,7 @@ another AI assistant (Claude) can continue reviewing the actual project
 without making assumptions or asking me to repeat the background.
 
 ------------------------------------------------------------------------
-
 ## 1. Project overview
-
 **DocuMind** is a Python-based Retrieval-Augmented Generation (RAG)
 application for asking questions about documents. The current
 implementation supports **text-extractable PDF files**.
