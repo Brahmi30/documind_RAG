@@ -10,3 +10,4 @@ requests
 pydantic
 httpx
 pytest
+fastembed>=0.3.6
