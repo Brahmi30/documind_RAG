@@ -143,6 +143,8 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 if "uploader_key" not in st.session_state:
     st.session_state.uploader_key = 0
+if "upload_feedback" not in st.session_state:
+    st.session_state.upload_feedback = []
 
 health = api_health()
 docs = fetch_documents() if health else []
@@ -168,17 +170,20 @@ with st.sidebar:
             with st.spinner("Extracting, chunking, and indexing documents..."):
                 try:
                     res = upload_files(uploaded)
-                    for item in res["uploaded"]:
-                        if item["status"] == "indexed":
-                            st.success(f"{item['filename']}: {item['chunks']} chunks indexed")
-                        elif item["status"] in {"warning", "skipped"}:
-                            st.warning(f"{item['filename']}: {item.get('detail')}")
-                        else:
-                            st.error(f"{item['filename']}: {item.get('detail')}")
+                    st.session_state.upload_feedback = res["uploaded"]
                     st.session_state.uploader_key += 1
                     st.rerun()
                 except Exception as exc:
+                    st.session_state.upload_feedback = []
                     st.error(f"Upload failed: {exc}")
+
+    for item in st.session_state.upload_feedback:
+        if item["status"] == "indexed":
+            st.success(f"{item['filename']}: {item['chunks']} chunks indexed")
+        elif item["status"] in {"warning", "skipped"}:
+            st.warning(f"{item['filename']}: {item.get('detail')}")
+        else:
+            st.error(f"{item['filename']}: {item.get('detail')}")
 
     st.divider()
     col_title, col_ref = st.columns([3, 1])
