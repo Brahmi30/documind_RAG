@@ -21,8 +21,8 @@ import argparse
 import json
 import statistics
 
-from src import config
-from src.retrieve import retrieve
+from backend.src import config
+from backend.src.retrieve import retrieve
 
 
 def expected_pages(q):
@@ -96,7 +96,7 @@ def main():
         print(f"  Refused by threshold alone: {refused}/{len(unanswerable)}")
 
     if args.rewrite:
-        from src import rewrite as rw
+        from backend.src import rewrite as rw
         st = rw.STATS
         print(f"\nQUERY EXPANSION: attempted {st['attempts']}, succeeded {st['expanded']}")
         if st["fallbacks"]:

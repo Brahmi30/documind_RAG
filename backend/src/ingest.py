@@ -217,7 +217,7 @@ def ingest_file(
         print(f"  ! no extractable text in {path.name}")
         return 0
 
-    batch_size = 200
+    batch_size = 64
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i : i + batch_size]
         texts = [c["text"] for c in batch]

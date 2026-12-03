@@ -18,8 +18,8 @@ import argparse
 import json
 import re
 
-from src import config
-from src.ingest import get_collection
+from backend.src import config
+from backend.src.ingest import get_collection
 
 
 def norm(s: str) -> str:

@@ -1,6 +1,6 @@
 import pytest
 
-from src.chunking import chunk_pages, split_text
+from backend.src.chunking import chunk_pages, split_text
 
 
 def test_chunks_respect_max_size():

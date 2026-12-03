@@ -9,7 +9,7 @@ The last argument (optional) is how many results to fetch (default 10).
 """
 import sys
 
-from src.retrieve import retrieve
+from backend.src.retrieve import retrieve
 
 
 def main():

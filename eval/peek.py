@@ -6,8 +6,8 @@ Show the stored chunk text for one page of one PDF (what the AI actually receive
 """
 import sys
 
-from src import config
-from src.ingest import get_collection
+from backend.src import config
+from backend.src.ingest import get_collection
 
 
 def main():

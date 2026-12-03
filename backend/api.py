@@ -3,8 +3,6 @@ DocuMind FastAPI REST API server.
 
 Run locally:
     uvicorn api:app --reload --host 0.0.0.0 --port 8000
-
-Interactive Swagger docs:
     http://localhost:8000/docs
 """
 from pathlib import Path
@@ -14,9 +12,9 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from src import config
-from src.ask import answer
-from src.ingest import delete_document, get_collection, ingest_file, list_documents
+from backend.src import config
+from backend.src.ask import answer
+from backend.src.ingest import delete_document, get_collection, ingest_file, list_documents
 
 app = FastAPI(
     title="DocuMind RAG API",
@@ -100,7 +98,7 @@ def health_check():
 
 
 @app.post("/upload", response_model=UploadResponse, tags=["Documents"])
-async def upload_documents(files: List[UploadFile] = File(...)):
+def upload_documents(files: List[UploadFile] = File(...)):
     """Upload one or more documents (.pdf, .docx, .txt, .md, .csv) and index them."""
     if not files:
         raise HTTPException(status_code=400, detail="No files provided.")
@@ -125,7 +123,7 @@ async def upload_documents(files: List[UploadFile] = File(...)):
 
         dest = data_dir / filename
         try:
-            content = await upload.read()
+            content = upload.file.read()
             if not content:
                 results.append(
                     UploadFileResult(filename=filename, chunks=0, status="skipped", detail="Uploaded file is empty.")

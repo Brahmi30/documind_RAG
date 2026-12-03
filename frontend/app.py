@@ -12,7 +12,10 @@ from urllib.parse import quote
 import requests
 import streamlit as st
 
-API_URL = os.getenv("DOCUMIND_API_URL", "http://localhost:8000").rstrip("/")
+try:
+    API_URL = st.secrets["DOCUMIND_API_URL"].rstrip("/")
+except Exception:
+    API_URL = os.getenv("DOCUMIND_API_URL", "http://localhost:8000").rstrip("/")
 
 st.set_page_config(
     page_title="DocuMind RAG",
@@ -59,7 +62,7 @@ st.markdown(
 
 def api_health() -> Optional[Dict]:
     try:
-        r = requests.get(f"{API_URL}/health", timeout=3)
+        r = requests.get(f"{API_URL}/health", timeout=30)
         if r.ok:
             return r.json()
     except requests.RequestException:

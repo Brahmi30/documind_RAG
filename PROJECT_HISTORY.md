@@ -1,7 +1,4 @@
 # DocuMind — Project History, Architecture, and Technical Reference
-
-> **Verification Note:** This repository does not contain a `.git` history (`git` is uninitialized). Every setting, file path, model name, prompt, metric, and timeline event below is pulled directly from the current codebase, `.env` / `requirements.txt`, `eval/` datasets and JSON reports, and `DocuMind_Project_Context_Handoff.md`.
-
 ---
 
 ## 1. Project Overview & Current State

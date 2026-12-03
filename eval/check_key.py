@@ -29,7 +29,7 @@ d = (root / "src")
 first = next((q / ".env" for q in [d, *d.parents] if (q / ".env").exists()), None)
 print("   first one the app would use       :", first)
 
-import src.config as config                     # loads .env the same way the app does   # noqa: E402
+import backend.src.config as config                     # loads .env the same way the app does   # noqa: E402
 
 after = os.environ.get("GROQ_API_KEY")
 print("\n3) key the app ends up using         :", fp(after))

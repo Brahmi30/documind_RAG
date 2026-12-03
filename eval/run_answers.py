@@ -16,8 +16,8 @@ import argparse
 import json
 import time
 
-from src import config
-from src.ask import answer
+from backend.src import config
+from backend.src.ask import answer
 
 
 def abstained(text: str) -> bool:

@@ -1,7 +1,6 @@
 pypdf
 python-docx
 chromadb
-sentence-transformers
 groq
 python-dotenv
 fastapi

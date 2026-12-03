@@ -4,12 +4,12 @@ import httpx
 import pytest
 from docx import Document
 
-import api
-from src import config
-from src.ask import NOT_FOUND, filter_relevant_hits
-from src.chunking import split_text
-from src.ingest import delete_document, ingest_file, list_documents
-from src.retrieve import retrieve
+import backend.api as api
+from backend.src import config
+from backend.src.ask import NOT_FOUND, filter_relevant_hits
+from backend.src.chunking import split_text
+from backend.src.ingest import delete_document, ingest_file, list_documents
+from backend.src.retrieve import retrieve
 
 
 @pytest.fixture()
@@ -20,7 +20,7 @@ def isolated_storage(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DB_PATH", str(db_dir))
     monkeypatch.setattr(config, "DATA_DIR", str(data_dir))
     monkeypatch.setattr(config, "DEFAULT_COLLECTION", "documind_test")
-    from src.keyword import invalidate_cache
+    from backend.src.keyword import invalidate_cache
 
     invalidate_cache()
     return data_dir
