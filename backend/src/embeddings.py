@@ -7,7 +7,7 @@ import requests
 
 from .config import EMBED_MODEL
 
-HF_API_URL = f"https://huggingface.co{EMBED_MODEL}/pipeline/feature-extraction"
+HF_API_URL = "https://router." + "huggingface.co/hf-inference/models/" + EMBED_MODEL + "/pipeline/feature-extraction"
 
 
 def _normalize(vec: List[float]) -> List[float]:
