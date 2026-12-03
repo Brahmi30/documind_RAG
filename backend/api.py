@@ -12,9 +12,9 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from backend.src import config
-from backend.src.ask import answer
-from backend.src.ingest import delete_document, get_collection, ingest_file, list_documents
+from src import config
+from src.ask import answer
+from src.ingest import delete_document, get_collection, ingest_file, list_documents
 
 app = FastAPI(
     title="DocuMind RAG API",
