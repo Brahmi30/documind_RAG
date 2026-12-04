@@ -1,3 +1,4 @@
+
 """
 DocuMind FastAPI REST API server.
 
@@ -5,6 +6,7 @@ Run locally:
     uvicorn api:app --reload --host 0.0.0.0 --port 8000
     http://localhost:8000/docs
 """
+
 from pathlib import Path
 from typing import List, Optional, Union
 
@@ -13,8 +15,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from src import config
-from src.ask import answer
+from src.ask import answer, answer_with_trace
 from src.ingest import delete_document, get_collection, ingest_file, list_documents
+
 
 app = FastAPI(
     title="DocuMind RAG API",
@@ -41,14 +44,14 @@ class CitationItem(BaseModel):
 
 
 class AskRequest(BaseModel):
-    question: str = Field(..., min_length=1, description="User question to answer from indexed documents.")
-    source_filter: Optional[Union[str, List[str]]] = Field(
-        default=None,
-        description="Optional document filename (or list of filenames) to scope retrieval.",
+    question: str = Field(
+        ..., min_length=1,
+        description="User question to answer from indexed documents."
     )
-    top_k: Optional[int] = Field(default=None, ge=1, le=20, description="Number of chunks to retrieve.")
-    rewrite: Optional[bool] = Field(default=None, description="Enable short-query expansion via Groq.")
-    hybrid: Optional[bool] = Field(default=None, description="Enable hybrid vector + BM25 search.")
+    source_filter: Optional[Union[str, List[str]]] = None
+    top_k: Optional[int] = Field(default=None, ge=1, le=20)
+    rewrite: Optional[bool] = None
+    hybrid: Optional[bool] = None
 
 
 class AskResponse(BaseModel):
@@ -99,7 +102,7 @@ def health_check():
 
 @app.post("/upload", response_model=UploadResponse, tags=["Documents"])
 def upload_documents(files: List[UploadFile] = File(...)):
-    """Upload one or more documents (.pdf, .docx, .txt, .md, .csv) and index them."""
+    """Upload documents and index them."""
     if not files:
         raise HTTPException(status_code=400, detail="No files provided.")
 
@@ -111,26 +114,45 @@ def upload_documents(files: List[UploadFile] = File(...)):
 
     for upload in files:
         filename = Path(upload.filename or "").name
+
         if not filename:
-            raise HTTPException(status_code=400, detail="Uploaded file is missing a valid filename.")
+            raise HTTPException(
+                status_code=400,
+                detail="Uploaded file is missing a valid filename."
+            )
 
         ext = Path(filename).suffix.lower()
+
         if ext not in config.SUPPORTED_EXTENSIONS:
             raise HTTPException(
                 status_code=400,
-                detail=f"Unsupported file format '{ext}' for '{filename}'. Allowed: {', '.join(config.SUPPORTED_EXTENSIONS)}",
+                detail=f"Unsupported file format '{ext}' for '{filename}'. "
+                       f"Allowed: {', '.join(config.SUPPORTED_EXTENSIONS)}",
             )
 
         dest = data_dir / filename
+
         try:
             content = upload.file.read()
+
             if not content:
                 results.append(
-                    UploadFileResult(filename=filename, chunks=0, status="skipped", detail="Uploaded file is empty.")
+                    UploadFileResult(
+                        filename=filename,
+                        chunks=0,
+                        status="skipped",
+                        detail="Uploaded file is empty.",
+                    )
                 )
                 continue
+
             dest.write_bytes(content)
-            chunks_count = ingest_file(dest, collection_name=config.DEFAULT_COLLECTION)
+
+            chunks_count = ingest_file(
+                dest,
+                collection_name=config.DEFAULT_COLLECTION
+            )
+
             if chunks_count == 0:
                 results.append(
                     UploadFileResult(
@@ -142,13 +164,26 @@ def upload_documents(files: List[UploadFile] = File(...)):
                 )
             else:
                 total_added += chunks_count
-                results.append(UploadFileResult(filename=filename, chunks=chunks_count, status="indexed"))
+                results.append(
+                    UploadFileResult(
+                        filename=filename,
+                        chunks=chunks_count,
+                        status="indexed",
+                    )
+                )
+
         except Exception as exc:
             results.append(
-                UploadFileResult(filename=filename, chunks=0, status="error", detail=str(exc))
+                UploadFileResult(
+                    filename=filename,
+                    chunks=0,
+                    status="error",
+                    detail=str(exc),
+                )
             )
 
     col_count = get_collection(config.DEFAULT_COLLECTION).count()
+
     return UploadResponse(
         uploaded=results,
         total_chunks_added=total_added,
@@ -158,8 +193,12 @@ def upload_documents(files: List[UploadFile] = File(...)):
 
 @app.get("/documents", response_model=DocumentsListResponse, tags=["Documents"])
 def get_documents():
-    """List all currently ingested documents and their chunk counts."""
-    docs = list_documents(collection_name=config.DEFAULT_COLLECTION, data_dir=config.DATA_DIR)
+    """List ingested documents and their chunk counts."""
+    docs = list_documents(
+        collection_name=config.DEFAULT_COLLECTION,
+        data_dir=config.DATA_DIR,
+    )
+
     return DocumentsListResponse(
         documents=[DocumentInfo(**d) for d in docs],
         total_documents=len(docs),
@@ -171,18 +210,32 @@ def get_documents():
 def remove_document(doc_name: str):
     """Remove an ingested document from ChromaDB and disk."""
     safe_name = Path(doc_name).name
-    res = delete_document(safe_name, collection_name=config.DEFAULT_COLLECTION, data_dir=config.DATA_DIR)
+
+    res = delete_document(
+        safe_name,
+        collection_name=config.DEFAULT_COLLECTION,
+        data_dir=config.DATA_DIR,
+    )
+
     if not res["existed"]:
-        raise HTTPException(status_code=404, detail=f"Document '{safe_name}' not found.")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Document '{safe_name}' not found."
+        )
+
     return res
 
 
 @app.post("/ask", response_model=AskResponse, tags=["Q&A"])
 def ask_question(payload: AskRequest):
-    """Answer a question strictly from the indexed documents with source citations."""
+    """Normal DocuMind question-answering endpoint."""
     question = payload.question.strip()
+
     if not question:
-        raise HTTPException(status_code=400, detail="Question cannot be empty.")
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
 
     try:
         out = answer(
@@ -193,10 +246,15 @@ def ask_question(payload: AskRequest):
             source_filter=payload.source_filter,
             top_k=payload.top_k or config.TOP_K,
         )
+
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"RAG pipeline error: {exc}") from exc
+        raise HTTPException(
+            status_code=502,
+            detail=f"RAG pipeline error: {exc}"
+        ) from exc
 
     return AskResponse(
         question=question,
@@ -204,3 +262,42 @@ def ask_question(payload: AskRequest):
         answerable=out["answerable"],
         citations=[CitationItem(**c) for c in out["citations"]],
     )
+
+
+@app.post("/ask/trace", tags=["RAG Lab"])
+def ask_question_with_trace(payload: AskRequest):
+    """
+    Answer a question and return the actual intermediate RAG execution trace.
+    """
+    question = payload.question.strip()
+
+    if not question:
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    try:
+        out = answer_with_trace(
+            question=question,
+            collection=config.DEFAULT_COLLECTION,
+            rewrite=payload.rewrite,
+            hybrid=payload.hybrid,
+            source_filter=payload.source_filter,
+            top_k=payload.top_k or config.TOP_K,
+        )
+
+        return {
+            "question": question,
+            "result": out["result"],
+            "trace": out["trace"],
+        }
+
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"RAG trace pipeline error: {exc}"
+        ) from exc

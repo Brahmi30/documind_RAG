@@ -193,3 +193,125 @@ def retrieve(
     method = os.getenv("DOCUMIND_FUSION", "interleave") if hybrid else "rrf"
     fused = interleave_hits(lists, k) if method == "interleave" else merge_hits(lists, k)
     return fill_distances(fused, query, collection)
+
+def retrieve_with_trace(
+    query: str,
+    k: int = config.TOP_K,
+    collection: str = config.DEFAULT_COLLECTION,
+    rewrite: bool = False,
+    hybrid: Optional[bool] = None,
+    source_filter: Optional[Union[str, List[str]]] = None,
+):
+    """
+    Run retrieval and return both the final hits and intermediate
+    search results for the RAG Lab visualizer.
+
+    The existing retrieve() function remains unchanged.
+    """
+    if hybrid is None:
+        hybrid = config.DEFAULT_HYBRID
+
+    norm_filter = _normalize_filter(source_filter)
+    depth = max(k, HYBRID_POOL) if hybrid else k
+
+    # Step 1: Vector search
+    vec_hits = _search(
+        query, depth, collection, source_filter=norm_filter
+    )
+
+    # Preserve copies for visualization
+    vector_hits = [dict(h) for h in vec_hits]
+
+    if not vec_hits and not hybrid:
+        return [], {
+            "query": query,
+            "vector_hits": [],
+            "keyword_hits": [],
+            "expanded_query": None,
+            "expanded_vector_hits": [],
+            "fusion_method": "none",
+        }
+
+    lists = [vec_hits] if vec_hits else []
+
+    # Step 2: Optional query rewriting
+    expanded = None
+    exp_hits = []
+
+    if rewrite and vec_hits:
+        from .rewrite import expand_query, is_short
+
+        if is_short(query):
+            expanded = expand_query(query)
+
+            if expanded.strip().lower() != query.strip().lower():
+                if os.getenv("DOCUMIND_DEBUG") == "1":
+                    print(f"  [debug] expanded query: {expanded!r}")
+
+                exp_hits = _search(
+                    expanded,
+                    depth,
+                    collection,
+                    source_filter=norm_filter,
+                )
+
+                if exp_hits:
+                    lists.append(exp_hits)
+
+    # Step 3: BM25 keyword search
+    kw = []
+
+    if hybrid:
+        from .keyword import keyword_search
+
+        kw = keyword_search(
+            query, depth, collection, source_filter=norm_filter
+        )
+
+        if os.getenv("DOCUMIND_DEBUG") == "1":
+            print(
+                f"  [debug] keyword hits: "
+                f"{[(h['source'], h['location']) for h in kw[:5]]}"
+            )
+
+        if kw:
+            lists.append(kw)
+
+    keyword_hits = [dict(h) for h in kw]
+    expanded_hits = [dict(h) for h in exp_hits]
+
+    # Step 4: Combine search results
+    fusion_method = "none"
+
+    if not lists:
+        final_hits = []
+    elif len(lists) == 1:
+        final_hits = fill_distances(
+            [dict(h) for h in lists[0][:k]], query, collection
+        )
+    else:
+        fusion_method = (
+            os.getenv("DOCUMIND_FUSION", "interleave")
+            if hybrid else "rrf"
+        )
+
+        if fusion_method == "interleave":
+            fused = interleave_hits(lists, k)
+        else:
+            fused = merge_hits(lists, k)
+
+        final_hits = fill_distances(fused, query, collection)
+
+    # Return normal results plus diagnostic information
+    trace_data = {
+        "query": query,
+        "vector_hits": vector_hits,
+        "keyword_hits": keyword_hits,
+        "expanded_query": expanded,
+        "expanded_vector_hits": expanded_hits,
+        "fusion_method": fusion_method,
+        "hybrid": hybrid,
+        "rewrite": rewrite,
+    }
+
+    return final_hits, trace_data
