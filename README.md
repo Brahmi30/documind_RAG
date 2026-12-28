@@ -1,4 +1,3 @@
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5e850256-4155-40a3-8523-431148dad3cd" /># DocuMind
 
 **Ask questions about your own documents and get answers grounded in them, with citations.**
 
